@@ -5,7 +5,7 @@ description = "Add your description here"
 authors = [
     { name = "Valentin Matton" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = []
 
 [project.scripts]
