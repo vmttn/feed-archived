@@ -1,9 +1,11 @@
-name: Update feed
+name: Update feeds
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
@@ -17,22 +19,35 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: public
+
       - uses: astral-sh/setup-uv@v7
 
       - name: Run tests
         run: uv run pytest
 
-      - name: Update feed
+      - name: Generate feeds
+        id: generate
         run: uv run python -m feed_archived
 
-      - name: Commit feed if it changed
+      # Also runs when a feed failed, to publish the others.
+      - name: Publish site if it changed
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' }}
         run: |
-          git add docs/feed.xml
+          cp site/index.html public/index.html
+          touch public/.nojekyll
+          cd public
+          git add --all
           if git diff --cached --quiet; then
-            echo "Feed unchanged, nothing to commit."
+            echo "Site unchanged, nothing to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update feed"
-          git push
+          # Forget the previous commit, so that the branch only ever has one.
+          git update-ref -d HEAD
+          git commit --quiet -m "Publish site"
+          git push --force origin HEAD:gh-pages

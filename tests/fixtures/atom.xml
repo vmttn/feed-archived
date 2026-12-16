@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Example blog</title>
+  <id>https://blog.example/</id>
+  <link rel="self" href="https://blog.example/atom.xml"/>
+  <link href="https://blog.example/"/>
+  <updated>2026-10-10T16:00:00Z</updated>
+  <entry>
+    <title>Café &amp; code</title>
+    <id>tag:blog.example,2026:2</id>
+    <link rel="alternate" type="text/html" href="https://blog.example/café?id=2&amp;utm_source=atom"/>
+    <link rel="enclosure" href="https://blog.example/2.mp3"/>
+    <published>2026-10-10T15:00:00Z</published>
+    <updated>2026-10-10T16:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Hello</p></div></content>
+    <media:thumbnail url="https://blog.example/2.jpg"/>
+  </entry>
+  <entry>
+    <title>No rel</title>
+    <id>tag:blog.example,2026:1</id>
+    <link href="/one"/>
+    <updated>2026-10-09T10:00:00Z</updated>
+  </entry>
+</feed>

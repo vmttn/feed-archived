@@ -5,4 +5,7 @@ __pycache__/
 dist/
 *.egg-info/
 
+# Checkout of the gh-pages branch
+/public/
+
 .claude/settings.local.json

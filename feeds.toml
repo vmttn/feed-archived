@@ -1,0 +1,5 @@
+page_url = "https://vmttn.github.io/feed-archived/"
+keep_days = 3
+
+[feeds]
+lemonde = "https://www.lemonde.fr/rss/une.xml"
