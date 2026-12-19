@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Open article</title>
+<style>
+  :root {
+    --text: light-dark(#1b1f24, #e8eaed);
+    --muted: light-dark(#59626d, #a3abb5);
+    --surface: light-dark(#f2f4f6, #24282e);
+    --accent: light-dark(#0b57a4, #8fc1ff);
+  }
+  body {
+    margin: 0 auto;
+    max-width: 36rem;
+    padding: 2rem 1rem;
+    background: light-dark(#fff, #16191d);
+    color: var(--text);
+    font: 1rem/1.5 system-ui, sans-serif;
+  }
+  h1 { margin: 0 0 .5rem; font-size: 1.25rem; }
+  #article { margin: 0 0 1.5rem; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  a { display: block; padding: 1rem; border-radius: .5rem; background: var(--surface); color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  small { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Open article</h1>
+  <p id="article">No valid article address was given.</p>
+  <ul id="links" hidden>
+    <li><a id="original">Original</a></li>
+    <li><a id="archived">Archived version <small>May not exist</small></a></li>
+    <li><a id="save">Save to archive.today <small>Opens the form with the address filled in</small></a></li>
+  </ul>
+  <noscript><p>This page needs JavaScript to read the article address.</p></noscript>
+</main>
+<script>
+  const url = URL.parse(new URLSearchParams(location.search).get("url") ?? "");
+  if (url && ["http:", "https:"].includes(url.protocol)) {
+    document.getElementById("article").textContent = url.href;
+    document.getElementById("original").href = url.href;
+    document.getElementById("archived").href = "https://archive.ph/newest/" + url.href;
+    document.getElementById("save").href = "https://archive.ph/?url=" + encodeURIComponent(url.href);
+    document.getElementById("links").hidden = false;
+  }
+</script>
+</body>
+</html>
